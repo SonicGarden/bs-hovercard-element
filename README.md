@@ -1,10 +1,14 @@
 # &lt;bs-hovercard&gt; element
 
+A hover card custom element built on Bootstrap 5 Popover.
+
 ## Installation
 
 ```
-$ npm install @sonicgarden/bs-hovercard-element
+$ npm install @sonicgarden/bs-hovercard-element bootstrap @popperjs/core
 ```
+
+`bootstrap` (^5.3) and `@popperjs/core` are peer dependencies, and Bootstrap's CSS must be loaded on the page.
 
 ## Usage
 
@@ -13,25 +17,28 @@ import "@sonicgarden/bs-hovercard-element";
 ```
 
 ```html
-<bs-hovercard>
-  <a href="#">SonicGarden</a>
+<bs-hovercard placement="bottom">
+  <a href="https://github.com/SonicGarden">@SonicGarden</a>
   <template slot="content">
-    <div class="hstack align-items-start gap-2">
-      <img src="https://avatars.githubusercontent.com/u/762682?s=200&v=4" class="img-thumbnail" style="width: 32px; height: 32px;">
-      <div class="vstack gap-2">
-        <div class="hstack gap-2">
-          <span class="font-weight-bold">SonicGarden.inc</span>
-          <a href="https://github.com/SonicGarden" class="text-muted text-decoration-none">@SonicGarden</a>
-        </div>
-        <div class="text-muted">
-          <span>1,960</span>
-          <span>Followers</span>
-        </div>
-      </div>
-    </div>
+    <strong>SonicGarden Inc.</strong>
+    <div class="text-muted">1,960 followers</div>
   </template>
 </bs-hovercard>
 ```
+
+The element's children are the hover trigger, and the content of `<template slot="content">` is rendered as the card.
+
+## Attributes
+
+| Attribute   | Values                                              |
+| ----------- | --------------------------------------------------- |
+| `placement` | `auto` (default), `top`, `bottom`, `left`, `right`  |
+
+## Behavior
+
+- The card is shown 500ms after the mouse enters the element.
+- The card is hidden 200ms after the mouse leaves.
+- The card stays open while the pointer is over it.
 
 ## Browser support
 
