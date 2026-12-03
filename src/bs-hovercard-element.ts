@@ -21,6 +21,8 @@ export class BsHovercardElement extends HTMLElement {
   }
 
   disconnectedCallback(): void {
+    // NOTE: Pending show/hide timers must not fire after the state is deleted.
+    this.clearTimer()
     this.removeListeners()
     this.bsPopover?.dispose()
     states.delete(this)
@@ -51,6 +53,9 @@ export class BsHovercardElement extends HTMLElement {
   }
 
   private init() {
+    // NOTE: Disconnected before the deferred init ran, or already initialized on reconnect.
+    if (!this.isConnected || states.has(this)) return
+
     const template = this.querySelector('[slot="content"]')
     if (!template) {
       throw new Error('template is not found')
@@ -135,9 +140,7 @@ export class BsHovercardElement extends HTMLElement {
 
   set hovered(value) {
     const state = states.get(this)
-    if (!state) {
-      throw new Error('state is not initialized')
-    }
+    if (!state) return
 
     state.hovered = value
     states.set(this, state)
@@ -154,9 +157,8 @@ export class BsHovercardElement extends HTMLElement {
 
   set timer(value) {
     const state = states.get(this)
-    if (!state) {
-      throw new Error('state is not initialized')
-    }
+    // NOTE: No state before init or after disconnect (e.g. clearTimer in disconnectedCallback).
+    if (!state) return
 
     state.timer = value
     states.set(this, state)
