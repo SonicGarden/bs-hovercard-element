@@ -1,4 +1,4 @@
-import Popover from 'bootstrap/js/dist/popover';
+import Popover from "bootstrap/js/dist/popover";
 declare const Placements: readonly ["auto", "top", "bottom", "left", "right"];
 type Placement = (typeof Placements)[number];
 export declare class BsHovercardElement extends HTMLElement {

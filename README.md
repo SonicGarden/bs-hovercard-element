@@ -9,7 +9,7 @@ $ npm install @sonicgarden/bs-hovercard-element
 ## Usage
 
 ```js
-import '@sonicgarden/bs-hovercard-element'
+import "@sonicgarden/bs-hovercard-element";
 ```
 
 ```html
