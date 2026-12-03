@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width user-scalable=no initial-scale=1.0 minimum-scale=1.0 maximum-scale=1.0">
     <title>bs-hovercard-element demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   </head>
   <body>
     <main class="container py-4 vstack gap-4">
@@ -13,7 +13,7 @@
         <bs-hovercard>
           <!-- biome-ignore lint/a11y/useValidAnchor: demo placeholder link -->
           <a href="#">SonicGarden</a>
-          <template>
+          <template slot="content">
             <div class="hstack align-items-start gap-2">
               <img alt="SonicGarden" src="https://avatars.githubusercontent.com/u/762682?s=200&v=4" class="img-thumbnail" style="width: 32px; height: 32px;">
               <div class="vstack gap-2">
@@ -32,8 +32,7 @@
       </div>
     </main>
     <script type="module">
-      import 'https://cdn.skypack.dev/@sonicgarden/bs-hovercard-element'
-      // import './src/bs-hovercard-element.ts'
+      import 'https://esm.sh/@sonicgarden/bs-hovercard-element@0.3.3?deps=bootstrap@5.3.8'
     </script>
   </body>
 </html>
