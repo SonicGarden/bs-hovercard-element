@@ -30,9 +30,9 @@ The element's children are the hover trigger, and the content of `<template slot
 
 ## Attributes
 
-| Attribute   | Values                                              |
-| ----------- | --------------------------------------------------- |
-| `placement` | `auto` (default), `top`, `bottom`, `left`, `right`  |
+| Attribute   | Values                                             |
+| ----------- | -------------------------------------------------- |
+| `placement` | `auto` (default), `top`, `bottom`, `left`, `right` |
 
 ## Behavior
 
